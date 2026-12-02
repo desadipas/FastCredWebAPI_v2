@@ -44,5 +44,6 @@ Partial Public Class CreditosConsol
     Public Property cCodUsuCuperv As String
     Public Property nProvision As Nullable(Of Decimal)
     Public Property cLider As String
+    Public Property nCodOficina As Nullable(Of Integer)
 
 End Class

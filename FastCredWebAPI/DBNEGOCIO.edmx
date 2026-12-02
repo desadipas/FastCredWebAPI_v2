@@ -1492,6 +1492,8 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.credcalendarioTempo' no tiene 
           <Property Name="bAutorizadoFinanzas" Type="bit" />
           <Property Name="bDRFGrupalConfirmado" Type="int" />
           <Property Name="nFirmaDibujada" Type="int" />
+          <Property Name="nCodOficina" Type="int" />
+          <Property Name="nNumCiclo" Type="int" />
         </EntityType>
         <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.creditos260923' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
@@ -1703,6 +1705,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.CreditosCLEYVA' no tiene defin
           <Property Name="cCodUsuCuperv" Type="varchar" MaxLength="100" />
           <Property Name="nProvision" Type="money" />
           <Property Name="cLider" Type="varchar" MaxLength="50" />
+          <Property Name="nCodOficina" Type="int" />
         </EntityType>
         <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.CreditosVencidosCongelados' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
@@ -2290,6 +2293,8 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.EstadHis_TableroSupervisorAgen
           <Property Name="nAsumeSemanal" Type="money" />
           <Property Name="nAsumeCatorcenal" Type="money" />
           <Property Name="nAsumeMensual" Type="money" />
+          <Property Name="nLatDom" Type="float" />
+          <Property Name="nLongDom" Type="float" />
         </EntityType>
         <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.Evaluacion_Bkup' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
@@ -4791,6 +4796,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.TempoVerificCliente' no tiene 
           <Property Name="nConciliado" Type="int" />
           <Property Name="nConfirmacion" Type="int" />
           <Property Name="nCodBanco" Type="int" />
+          <Property Name="nIDMov" Type="int" />
         </EntityType>
         <EntityType Name="UsuarioRoles">
           <Key>
@@ -4824,7 +4830,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.TempoVerificCliente' no tiene 
           <Property Name="nCodAge" Type="int" Nullable="false" />
           <Property Name="dFechaReg" Type="datetime" Nullable="false" />
           <Property Name="nTipoRol" Type="int" Nullable="false" />
-          <Property Name="sContrasenia" Type="nchar" MaxLength="20" />
+          <Property Name="sContrasenia" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="bResponsableAge" Type="bit" />
           <Property Name="cMovil" Type="varchar" MaxLength="50" />
           <Property Name="cNombres" Type="varchar" MaxLength="150" />
@@ -4859,6 +4865,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.TempoVerificCliente' no tiene 
           <Property Name="nVersionApp" Type="money" />
           <Property Name="cMacAdress2" Type="varchar" MaxLength="100" />
           <Property Name="cmail" Type="varchar" MaxLength="150" />
+          <Property Name="fVenc" Type="date" />
         </EntityType>
         <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.usuarios_31072025' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
@@ -5608,7 +5615,6 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vListaNegocios' no tiene defin
         <EntityType Name="vListaNegocios">
           <Key>
             <PropertyRef Name="cDoc" />
-            <PropertyRef Name="dFechaEval" />
             <PropertyRef Name="cRazonSocial" />
             <PropertyRef Name="cDirecNeg" />
             <PropertyRef Name="cReferenciaNeg" />
@@ -5660,7 +5666,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vListaNegocios' no tiene defin
             <PropertyRef Name="nAsumeMensual" />
           </Key>
           <Property Name="cDoc" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="dFechaEval" Type="datetime" Nullable="false" />
+          <Property Name="dFechaEval" Type="varchar" MaxLength="10" />
           <Property Name="cRazonSocial" Type="varchar" MaxLength="500" Nullable="false" />
           <Property Name="cDirecNeg" Type="varchar" MaxLength="8000" Nullable="false" />
           <Property Name="cReferenciaNeg" Type="varchar" MaxLength="8000" Nullable="false" />
@@ -8812,6 +8818,8 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <Property Name="bAutorizadoFinanzas" Type="Boolean" />
           <Property Name="bDRFGrupalConfirmado" Type="Int32" />
           <Property Name="nFirmaDibujada" Type="Int32" />
+          <Property Name="nCodOficina" Type="Int32" />
+          <Property Name="nNumCiclo" Type="Int32" />
         </EntityType>
         <EntityType Name="CreditosConsol">
           <Key>
@@ -8851,6 +8859,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <Property Name="cCodUsuCuperv" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="nProvision" Type="Decimal" Precision="19" Scale="4" />
           <Property Name="cLider" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="nCodOficina" Type="Int32" />
         </EntityType>
         <EntityType Name="CredKardex">
           <Key>
@@ -9306,6 +9315,8 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <Property Name="nAsumeSemanal" Type="Decimal" Precision="19" Scale="4" />
           <Property Name="nAsumeCatorcenal" Type="Decimal" Precision="19" Scale="4" />
           <Property Name="nAsumeMensual" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="nLatDom" Type="Double" />
+          <Property Name="nLongDom" Type="Double" />
         </EntityType>
         <EntityType Name="EvaluacionDeudaFinancieras">
           <Key>
@@ -10910,6 +10921,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <Property Name="nConciliado" Type="Int32" />
           <Property Name="nConfirmacion" Type="Int32" />
           <Property Name="nCodBanco" Type="Int32" />
+          <Property Name="nIDMov" Type="Int32" />
         </EntityType>
         <EntityType Name="UsuarioRoles">
           <Key>
@@ -10943,7 +10955,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <Property Name="nCodAge" Type="Int32" Nullable="false" />
           <Property Name="dFechaReg" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="nTipoRol" Type="Int32" Nullable="false" />
-          <Property Name="sContrasenia" Type="String" MaxLength="20" FixedLength="true" Unicode="true" />
+          <Property Name="sContrasenia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="bResponsableAge" Type="Boolean" />
           <Property Name="cMovil" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="cNombres" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
@@ -10978,6 +10990,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <Property Name="nVersionApp" Type="Decimal" Precision="19" Scale="4" />
           <Property Name="cMacAdress2" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="cmail" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="fVenc" Type="DateTime" Precision="0" />
         </EntityType>
         <EntityType Name="UsuariosClientes">
           <Key>
@@ -13534,113 +13547,6 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <Property Name="PagoRecurrente" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
           <Property Name="nIDGrupo" Type="Int32" Nullable="false" />
         </EntityType>
-        <EntityType Name="vListaNegocios">
-          <Key>
-            <PropertyRef Name="cDoc" />
-            <PropertyRef Name="dFechaEval" />
-            <PropertyRef Name="cRazonSocial" />
-            <PropertyRef Name="cDirecNeg" />
-            <PropertyRef Name="cReferenciaNeg" />
-            <PropertyRef Name="cCodZonaNeg" />
-            <PropertyRef Name="cCodActEcon" />
-            <PropertyRef Name="dFechaIniNeg" />
-            <PropertyRef Name="nNumTrab" />
-            <PropertyRef Name="nGastosFam" />
-            <PropertyRef Name="nMontoInventario" />
-            <PropertyRef Name="nVentadialv" />
-            <PropertyRef Name="nVentadiasd" />
-            <PropertyRef Name="nComprasSemanal" />
-            <PropertyRef Name="nCajaEfectivo" />
-            <PropertyRef Name="nGastoAlquiler" />
-            <PropertyRef Name="nGastoFinanciero" />
-            <PropertyRef Name="nGastoPrestamistas" />
-            <PropertyRef Name="nMaquinYEquipos" />
-            <PropertyRef Name="nCodEval" />
-            <PropertyRef Name="cComentOtrosIngresos" />
-            <PropertyRef Name="nCosOpeAlquiler" />
-            <PropertyRef Name="nCosOpeServicios" />
-            <PropertyRef Name="nCosOpeOtros" />
-            <PropertyRef Name="nMontoDiaBueno" />
-            <PropertyRef Name="nDiasBuenos" />
-            <PropertyRef Name="nMontoDiaNormal" />
-            <PropertyRef Name="nDiasNormal" />
-            <PropertyRef Name="nNroHijos" />
-            <PropertyRef Name="nOtrosIngresos" />
-            <PropertyRef Name="nGasFamAlimen" />
-            <PropertyRef Name="nGasFamTransp" />
-            <PropertyRef Name="nGasFamAlquiler" />
-            <PropertyRef Name="nGasFamServicios" />
-            <PropertyRef Name="cComentarios" />
-            <PropertyRef Name="nCosOpeTransp" />
-            <PropertyRef Name="nGasFamOtros" />
-            <PropertyRef Name="bTrabInform" />
-            <PropertyRef Name="nMontoTotalInform" />
-            <PropertyRef Name="nNroTotalInform" />
-            <PropertyRef Name="nUtilidadBrutaTotal" />
-            <PropertyRef Name="nGastosNegocio" />
-            <PropertyRef Name="nGastosTotalFam" />
-            <PropertyRef Name="nDeudasFinancieras" />
-            <PropertyRef Name="nUtilidadNetaTotal" />
-            <PropertyRef Name="nEndeudamientoMax" />
-            <PropertyRef Name="nPorcentajeMaxEndeudamiento" />
-            <PropertyRef Name="nAsumeCuotaDiaria" />
-            <PropertyRef Name="nAsumeSemanal" />
-            <PropertyRef Name="nAsumeCatorcenal" />
-            <PropertyRef Name="nAsumeMensual" />
-          </Key>
-          <Property Name="cDoc" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="dFechaEval" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="cRazonSocial" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="cDirecNeg" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="cReferenciaNeg" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="cCodZonaNeg" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="cCodActEcon" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="dFechaIniNeg" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="nNumTrab" Type="Int32" Nullable="false" />
-          <Property Name="nGastosFam" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nMontoInventario" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nCodAge" Type="Int32" />
-          <Property Name="nVentadialv" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nVentadiasd" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nComprasSemanal" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nCajaEfectivo" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nGastoAlquiler" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nGastoFinanciero" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nGastoPrestamistas" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nMaquinYEquipos" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nCodEval" Type="Int32" Nullable="false" />
-          <Property Name="cComentOtrosIngresos" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="nCosOpeAlquiler" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nCosOpeServicios" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nCosOpeOtros" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nMontoDiaBueno" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nDiasBuenos" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nMontoDiaNormal" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nDiasNormal" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nNroHijos" Type="Int32" Nullable="false" />
-          <Property Name="nOtrosIngresos" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nGasFamAlimen" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nGasFamTransp" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nGasFamAlquiler" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nGasFamServicios" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="cComentarios" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="nCosOpeTransp" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nGasFamOtros" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="bTrabInform" Type="Boolean" Nullable="false" />
-          <Property Name="nMontoTotalInform" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nNroTotalInform" Type="Int32" Nullable="false" />
-          <Property Name="nUtilidadBrutaTotal" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nGastosNegocio" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nGastosTotalFam" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nDeudasFinancieras" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nUtilidadNetaTotal" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nEndeudamientoMax" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nPorcentajeMaxEndeudamiento" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nAsumeCuotaDiaria" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nAsumeSemanal" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nAsumeCatorcenal" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-          <Property Name="nAsumeMensual" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-        </EntityType>
         <EntityType Name="vPersonasBase">
           <Key>
             <PropertyRef Name="cDoc" />
@@ -14137,7 +14043,6 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <EntitySet Name="vListaClientesPorVerificarFotos" EntityType="Self.vListaClientesPorVerificarFotos" />
           <EntitySet Name="vListaCreditosPorDesembolsar" EntityType="Self.vListaCreditosPorDesembolsar" />
           <EntitySet Name="vListadoPagos" EntityType="Self.vListadoPagos" />
-          <EntitySet Name="vListaNegocios" EntityType="Self.vListaNegocios" />
           <EntitySet Name="vPersonasBase" EntityType="Self.vPersonasBase" />
           <EntitySet Name="vPrestamoPorAprobar" EntityType="Self.vPrestamoPorAprobar" />
           <EntitySet Name="vRCCTotal" EntityType="Self.vRCCTotal" />
@@ -14215,6 +14120,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
             <Parameter Name="psNomValidacion" Mode="In" Type="String" />
           </FunctionImport>
           <EntitySet Name="vRecordCliente_Consulta" EntityType="DBNEGOCIOModel.vRecordCliente_Consulta" />
+          <EntitySet Name="vListaNegocios" EntityType="DBNEGOCIOModel.vListaNegocios" />
         </EntityContainer>
         <EntityType Name="vRecordCliente_Consulta">
           <Key>
@@ -14244,6 +14150,112 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <Property Name="dFecVig" Type="DateTime" Precision="3" />
           <Property Name="cNomGrupo" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="cNomProd" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="vListaNegocios">
+          <Key>
+            <PropertyRef Name="cDoc" />
+            <PropertyRef Name="cRazonSocial" />
+            <PropertyRef Name="cDirecNeg" />
+            <PropertyRef Name="cReferenciaNeg" />
+            <PropertyRef Name="cCodZonaNeg" />
+            <PropertyRef Name="cCodActEcon" />
+            <PropertyRef Name="dFechaIniNeg" />
+            <PropertyRef Name="nNumTrab" />
+            <PropertyRef Name="nGastosFam" />
+            <PropertyRef Name="nMontoInventario" />
+            <PropertyRef Name="nVentadialv" />
+            <PropertyRef Name="nVentadiasd" />
+            <PropertyRef Name="nComprasSemanal" />
+            <PropertyRef Name="nCajaEfectivo" />
+            <PropertyRef Name="nGastoAlquiler" />
+            <PropertyRef Name="nGastoFinanciero" />
+            <PropertyRef Name="nGastoPrestamistas" />
+            <PropertyRef Name="nMaquinYEquipos" />
+            <PropertyRef Name="nCodEval" />
+            <PropertyRef Name="cComentOtrosIngresos" />
+            <PropertyRef Name="nCosOpeAlquiler" />
+            <PropertyRef Name="nCosOpeServicios" />
+            <PropertyRef Name="nCosOpeOtros" />
+            <PropertyRef Name="nMontoDiaBueno" />
+            <PropertyRef Name="nDiasBuenos" />
+            <PropertyRef Name="nMontoDiaNormal" />
+            <PropertyRef Name="nDiasNormal" />
+            <PropertyRef Name="nNroHijos" />
+            <PropertyRef Name="nOtrosIngresos" />
+            <PropertyRef Name="nGasFamAlimen" />
+            <PropertyRef Name="nGasFamTransp" />
+            <PropertyRef Name="nGasFamAlquiler" />
+            <PropertyRef Name="nGasFamServicios" />
+            <PropertyRef Name="cComentarios" />
+            <PropertyRef Name="nCosOpeTransp" />
+            <PropertyRef Name="nGasFamOtros" />
+            <PropertyRef Name="bTrabInform" />
+            <PropertyRef Name="nMontoTotalInform" />
+            <PropertyRef Name="nNroTotalInform" />
+            <PropertyRef Name="nUtilidadBrutaTotal" />
+            <PropertyRef Name="nGastosNegocio" />
+            <PropertyRef Name="nGastosTotalFam" />
+            <PropertyRef Name="nDeudasFinancieras" />
+            <PropertyRef Name="nUtilidadNetaTotal" />
+            <PropertyRef Name="nEndeudamientoMax" />
+            <PropertyRef Name="nPorcentajeMaxEndeudamiento" />
+            <PropertyRef Name="nAsumeCuotaDiaria" />
+            <PropertyRef Name="nAsumeSemanal" />
+            <PropertyRef Name="nAsumeCatorcenal" />
+            <PropertyRef Name="nAsumeMensual" />
+          </Key>
+          <Property Name="cDoc" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="dFechaEval" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="cRazonSocial" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="cDirecNeg" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="cReferenciaNeg" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="cCodZonaNeg" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="cCodActEcon" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="dFechaIniNeg" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="nNumTrab" Type="Int32" Nullable="false" />
+          <Property Name="nGastosFam" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nMontoInventario" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nCodAge" Type="Int32" />
+          <Property Name="nVentadialv" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nVentadiasd" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nComprasSemanal" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nCajaEfectivo" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nGastoAlquiler" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nGastoFinanciero" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nGastoPrestamistas" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nMaquinYEquipos" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nCodEval" Type="Int32" Nullable="false" />
+          <Property Name="cComentOtrosIngresos" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="nCosOpeAlquiler" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nCosOpeServicios" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nCosOpeOtros" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nMontoDiaBueno" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nDiasBuenos" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nMontoDiaNormal" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nDiasNormal" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nNroHijos" Type="Int32" Nullable="false" />
+          <Property Name="nOtrosIngresos" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nGasFamAlimen" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nGasFamTransp" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nGasFamAlquiler" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nGasFamServicios" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="cComentarios" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="nCosOpeTransp" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nGasFamOtros" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="bTrabInform" Type="Boolean" Nullable="false" />
+          <Property Name="nMontoTotalInform" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nNroTotalInform" Type="Int32" Nullable="false" />
+          <Property Name="nUtilidadBrutaTotal" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nGastosNegocio" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nGastosTotalFam" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nDeudasFinancieras" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nUtilidadNetaTotal" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nEndeudamientoMax" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nPorcentajeMaxEndeudamiento" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nAsumeCuotaDiaria" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nAsumeSemanal" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nAsumeCatorcenal" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="nAsumeMensual" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -14863,6 +14875,8 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <EntitySetMapping Name="Creditos">
             <EntityTypeMapping TypeName="DBNEGOCIOModel.Creditos">
               <MappingFragment StoreEntitySet="Creditos">
+                <ScalarProperty Name="nNumCiclo" ColumnName="nNumCiclo" />
+                <ScalarProperty Name="nCodOficina" ColumnName="nCodOficina" />
                 <ScalarProperty Name="nFirmaDibujada" ColumnName="nFirmaDibujada" />
                 <ScalarProperty Name="bDRFGrupalConfirmado" ColumnName="bDRFGrupalConfirmado" />
                 <ScalarProperty Name="bAutorizadoFinanzas" ColumnName="bAutorizadoFinanzas" />
@@ -14954,6 +14968,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <EntitySetMapping Name="CreditosConsol">
             <EntityTypeMapping TypeName="DBNEGOCIOModel.CreditosConsol">
               <MappingFragment StoreEntitySet="CreditosConsol">
+                <ScalarProperty Name="nCodOficina" ColumnName="nCodOficina" />
                 <ScalarProperty Name="cLider" ColumnName="cLider" />
                 <ScalarProperty Name="nProvision" ColumnName="nProvision" />
                 <ScalarProperty Name="dFecha" ColumnName="dFecha" />
@@ -15361,6 +15376,8 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <EntitySetMapping Name="Evaluacion">
             <EntityTypeMapping TypeName="DBNEGOCIOModel.Evaluacion">
               <MappingFragment StoreEntitySet="Evaluacion">
+                <ScalarProperty Name="nLongDom" ColumnName="nLongDom" />
+                <ScalarProperty Name="nLatDom" ColumnName="nLatDom" />
                 <ScalarProperty Name="nCodEval" ColumnName="nCodEval" />
                 <ScalarProperty Name="nCodPers" ColumnName="nCodPers" />
                 <ScalarProperty Name="cRazonSocial" ColumnName="cRazonSocial" />
@@ -17081,6 +17098,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <EntitySetMapping Name="Transac">
             <EntityTypeMapping TypeName="DBNEGOCIOModel.Transac">
               <MappingFragment StoreEntitySet="Transac">
+                <ScalarProperty Name="nIDMov" ColumnName="nIDMov" />
                 <ScalarProperty Name="nNroTrans" ColumnName="nNroTrans" />
                 <ScalarProperty Name="dFecha" ColumnName="dFecha" />
                 <ScalarProperty Name="nCodAge" ColumnName="nCodAge" />
@@ -17130,6 +17148,7 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
           <EntitySetMapping Name="Usuarios">
             <EntityTypeMapping TypeName="DBNEGOCIOModel.Usuarios">
               <MappingFragment StoreEntitySet="Usuarios">
+                <ScalarProperty Name="fVenc" ColumnName="fVenc" />
                 <ScalarProperty Name="cmail" ColumnName="cmail" />
                 <ScalarProperty Name="cMacAdress2" ColumnName="cMacAdress2" />
                 <ScalarProperty Name="cCodUsu" ColumnName="cCodUsu" />
@@ -19266,64 +19285,6 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="vListaNegocios">
-            <EntityTypeMapping TypeName="DBNEGOCIOModel.vListaNegocios">
-              <MappingFragment StoreEntitySet="vListaNegocios">
-                <ScalarProperty Name="cDoc" ColumnName="cDoc" />
-                <ScalarProperty Name="dFechaEval" ColumnName="dFechaEval" />
-                <ScalarProperty Name="cRazonSocial" ColumnName="cRazonSocial" />
-                <ScalarProperty Name="cDirecNeg" ColumnName="cDirecNeg" />
-                <ScalarProperty Name="cReferenciaNeg" ColumnName="cReferenciaNeg" />
-                <ScalarProperty Name="cCodZonaNeg" ColumnName="cCodZonaNeg" />
-                <ScalarProperty Name="cCodActEcon" ColumnName="cCodActEcon" />
-                <ScalarProperty Name="dFechaIniNeg" ColumnName="dFechaIniNeg" />
-                <ScalarProperty Name="nNumTrab" ColumnName="nNumTrab" />
-                <ScalarProperty Name="nGastosFam" ColumnName="nGastosFam" />
-                <ScalarProperty Name="nMontoInventario" ColumnName="nMontoInventario" />
-                <ScalarProperty Name="nCodAge" ColumnName="nCodAge" />
-                <ScalarProperty Name="nVentadialv" ColumnName="nVentadialv" />
-                <ScalarProperty Name="nVentadiasd" ColumnName="nVentadiasd" />
-                <ScalarProperty Name="nComprasSemanal" ColumnName="nComprasSemanal" />
-                <ScalarProperty Name="nCajaEfectivo" ColumnName="nCajaEfectivo" />
-                <ScalarProperty Name="nGastoAlquiler" ColumnName="nGastoAlquiler" />
-                <ScalarProperty Name="nGastoFinanciero" ColumnName="nGastoFinanciero" />
-                <ScalarProperty Name="nGastoPrestamistas" ColumnName="nGastoPrestamistas" />
-                <ScalarProperty Name="nMaquinYEquipos" ColumnName="nMaquinYEquipos" />
-                <ScalarProperty Name="nCodEval" ColumnName="nCodEval" />
-                <ScalarProperty Name="cComentOtrosIngresos" ColumnName="cComentOtrosIngresos" />
-                <ScalarProperty Name="nCosOpeAlquiler" ColumnName="nCosOpeAlquiler" />
-                <ScalarProperty Name="nCosOpeServicios" ColumnName="nCosOpeServicios" />
-                <ScalarProperty Name="nCosOpeOtros" ColumnName="nCosOpeOtros" />
-                <ScalarProperty Name="nMontoDiaBueno" ColumnName="nMontoDiaBueno" />
-                <ScalarProperty Name="nDiasBuenos" ColumnName="nDiasBuenos" />
-                <ScalarProperty Name="nMontoDiaNormal" ColumnName="nMontoDiaNormal" />
-                <ScalarProperty Name="nDiasNormal" ColumnName="nDiasNormal" />
-                <ScalarProperty Name="nNroHijos" ColumnName="nNroHijos" />
-                <ScalarProperty Name="nOtrosIngresos" ColumnName="nOtrosIngresos" />
-                <ScalarProperty Name="nGasFamAlimen" ColumnName="nGasFamAlimen" />
-                <ScalarProperty Name="nGasFamTransp" ColumnName="nGasFamTransp" />
-                <ScalarProperty Name="nGasFamAlquiler" ColumnName="nGasFamAlquiler" />
-                <ScalarProperty Name="nGasFamServicios" ColumnName="nGasFamServicios" />
-                <ScalarProperty Name="cComentarios" ColumnName="cComentarios" />
-                <ScalarProperty Name="nCosOpeTransp" ColumnName="nCosOpeTransp" />
-                <ScalarProperty Name="nGasFamOtros" ColumnName="nGasFamOtros" />
-                <ScalarProperty Name="bTrabInform" ColumnName="bTrabInform" />
-                <ScalarProperty Name="nMontoTotalInform" ColumnName="nMontoTotalInform" />
-                <ScalarProperty Name="nNroTotalInform" ColumnName="nNroTotalInform" />
-                <ScalarProperty Name="nUtilidadBrutaTotal" ColumnName="nUtilidadBrutaTotal" />
-                <ScalarProperty Name="nGastosNegocio" ColumnName="nGastosNegocio" />
-                <ScalarProperty Name="nGastosTotalFam" ColumnName="nGastosTotalFam" />
-                <ScalarProperty Name="nDeudasFinancieras" ColumnName="nDeudasFinancieras" />
-                <ScalarProperty Name="nUtilidadNetaTotal" ColumnName="nUtilidadNetaTotal" />
-                <ScalarProperty Name="nEndeudamientoMax" ColumnName="nEndeudamientoMax" />
-                <ScalarProperty Name="nPorcentajeMaxEndeudamiento" ColumnName="nPorcentajeMaxEndeudamiento" />
-                <ScalarProperty Name="nAsumeCuotaDiaria" ColumnName="nAsumeCuotaDiaria" />
-                <ScalarProperty Name="nAsumeSemanal" ColumnName="nAsumeSemanal" />
-                <ScalarProperty Name="nAsumeCatorcenal" ColumnName="nAsumeCatorcenal" />
-                <ScalarProperty Name="nAsumeMensual" ColumnName="nAsumeMensual" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="vPersonasBase">
             <EntityTypeMapping TypeName="DBNEGOCIOModel.vPersonasBase">
               <MappingFragment StoreEntitySet="vPersonasBase">
@@ -19484,6 +19445,64 @@ advertencia 6002: La tabla o vista 'DBNEGOCIO.dbo.vZonas' no tiene definida ning
                 <ScalarProperty Name="nCuotas" ColumnName="nCuotas" />
                 <ScalarProperty Name="ncodcred" ColumnName="ncodcred" />
                 <ScalarProperty Name="nCodAge" ColumnName="nCodAge" />
+                <ScalarProperty Name="cDoc" ColumnName="cDoc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vListaNegocios">
+            <EntityTypeMapping TypeName="DBNEGOCIOModel.vListaNegocios">
+              <MappingFragment StoreEntitySet="vListaNegocios">
+                <ScalarProperty Name="nAsumeMensual" ColumnName="nAsumeMensual" />
+                <ScalarProperty Name="nAsumeCatorcenal" ColumnName="nAsumeCatorcenal" />
+                <ScalarProperty Name="nAsumeSemanal" ColumnName="nAsumeSemanal" />
+                <ScalarProperty Name="nAsumeCuotaDiaria" ColumnName="nAsumeCuotaDiaria" />
+                <ScalarProperty Name="nPorcentajeMaxEndeudamiento" ColumnName="nPorcentajeMaxEndeudamiento" />
+                <ScalarProperty Name="nEndeudamientoMax" ColumnName="nEndeudamientoMax" />
+                <ScalarProperty Name="nUtilidadNetaTotal" ColumnName="nUtilidadNetaTotal" />
+                <ScalarProperty Name="nDeudasFinancieras" ColumnName="nDeudasFinancieras" />
+                <ScalarProperty Name="nGastosTotalFam" ColumnName="nGastosTotalFam" />
+                <ScalarProperty Name="nGastosNegocio" ColumnName="nGastosNegocio" />
+                <ScalarProperty Name="nUtilidadBrutaTotal" ColumnName="nUtilidadBrutaTotal" />
+                <ScalarProperty Name="nNroTotalInform" ColumnName="nNroTotalInform" />
+                <ScalarProperty Name="nMontoTotalInform" ColumnName="nMontoTotalInform" />
+                <ScalarProperty Name="bTrabInform" ColumnName="bTrabInform" />
+                <ScalarProperty Name="nGasFamOtros" ColumnName="nGasFamOtros" />
+                <ScalarProperty Name="nCosOpeTransp" ColumnName="nCosOpeTransp" />
+                <ScalarProperty Name="cComentarios" ColumnName="cComentarios" />
+                <ScalarProperty Name="nGasFamServicios" ColumnName="nGasFamServicios" />
+                <ScalarProperty Name="nGasFamAlquiler" ColumnName="nGasFamAlquiler" />
+                <ScalarProperty Name="nGasFamTransp" ColumnName="nGasFamTransp" />
+                <ScalarProperty Name="nGasFamAlimen" ColumnName="nGasFamAlimen" />
+                <ScalarProperty Name="nOtrosIngresos" ColumnName="nOtrosIngresos" />
+                <ScalarProperty Name="nNroHijos" ColumnName="nNroHijos" />
+                <ScalarProperty Name="nDiasNormal" ColumnName="nDiasNormal" />
+                <ScalarProperty Name="nMontoDiaNormal" ColumnName="nMontoDiaNormal" />
+                <ScalarProperty Name="nDiasBuenos" ColumnName="nDiasBuenos" />
+                <ScalarProperty Name="nMontoDiaBueno" ColumnName="nMontoDiaBueno" />
+                <ScalarProperty Name="nCosOpeOtros" ColumnName="nCosOpeOtros" />
+                <ScalarProperty Name="nCosOpeServicios" ColumnName="nCosOpeServicios" />
+                <ScalarProperty Name="nCosOpeAlquiler" ColumnName="nCosOpeAlquiler" />
+                <ScalarProperty Name="cComentOtrosIngresos" ColumnName="cComentOtrosIngresos" />
+                <ScalarProperty Name="nCodEval" ColumnName="nCodEval" />
+                <ScalarProperty Name="nMaquinYEquipos" ColumnName="nMaquinYEquipos" />
+                <ScalarProperty Name="nGastoPrestamistas" ColumnName="nGastoPrestamistas" />
+                <ScalarProperty Name="nGastoFinanciero" ColumnName="nGastoFinanciero" />
+                <ScalarProperty Name="nGastoAlquiler" ColumnName="nGastoAlquiler" />
+                <ScalarProperty Name="nCajaEfectivo" ColumnName="nCajaEfectivo" />
+                <ScalarProperty Name="nComprasSemanal" ColumnName="nComprasSemanal" />
+                <ScalarProperty Name="nVentadiasd" ColumnName="nVentadiasd" />
+                <ScalarProperty Name="nVentadialv" ColumnName="nVentadialv" />
+                <ScalarProperty Name="nCodAge" ColumnName="nCodAge" />
+                <ScalarProperty Name="nMontoInventario" ColumnName="nMontoInventario" />
+                <ScalarProperty Name="nGastosFam" ColumnName="nGastosFam" />
+                <ScalarProperty Name="nNumTrab" ColumnName="nNumTrab" />
+                <ScalarProperty Name="dFechaIniNeg" ColumnName="dFechaIniNeg" />
+                <ScalarProperty Name="cCodActEcon" ColumnName="cCodActEcon" />
+                <ScalarProperty Name="cCodZonaNeg" ColumnName="cCodZonaNeg" />
+                <ScalarProperty Name="cReferenciaNeg" ColumnName="cReferenciaNeg" />
+                <ScalarProperty Name="cDirecNeg" ColumnName="cDirecNeg" />
+                <ScalarProperty Name="cRazonSocial" ColumnName="cRazonSocial" />
+                <ScalarProperty Name="dFechaEval" ColumnName="dFechaEval" />
                 <ScalarProperty Name="cDoc" ColumnName="cDoc" />
               </MappingFragment>
             </EntityTypeMapping>

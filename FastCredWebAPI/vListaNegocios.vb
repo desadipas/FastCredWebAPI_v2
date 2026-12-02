@@ -12,7 +12,7 @@ Imports System.Collections.Generic
 
 Partial Public Class vListaNegocios
     Public Property cDoc As String
-    Public Property dFechaEval As Date
+    Public Property dFechaEval As String
     Public Property cRazonSocial As String
     Public Property cDirecNeg As String
     Public Property cReferenciaNeg As String

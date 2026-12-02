@@ -60,6 +60,7 @@
     Public Property nAsumeSemanal As Double
     Public Property nAsumeCatorcenal As Double
     Public Property nAsumeMensual As Double
+    Public Property dFechaEval As String
 
 
 End Class

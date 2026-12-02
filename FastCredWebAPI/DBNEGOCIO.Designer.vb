@@ -1,4 +1,4 @@
-﻿' La generación de código T4 está habilitada para el modelo 'C:\Core\FastCredWebAPI\FastCredWebAPI\DBNEGOCIO.edmx'. 
+﻿' La generación de código T4 está habilitada para el modelo 'C:\Users\ManuelDipas-HP\Dipas Files\CreditoMovil\proyectos_v2\FastCredWebAPI\FastCredWebAPI\DBNEGOCIO.edmx'. 
 ' Para habilitar la generación de código heredada, cambie el valor de la propiedad del diseñador 'Estrategia de generación de código'
 ' por 'ObjectContext heredado'. Esta propiedad está disponible en la ventana Propiedades cuando se abre
 ' el modelo en el diseñador.

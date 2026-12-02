@@ -1016,7 +1016,7 @@ Public Class dSolPyme
         C.ExecuteNonQuery()
         C = Nothing
 
-        oComm = New SqlClient.SqlCommand("PA_RegistraCreditoPorProducto_11", oConex)
+        oComm = New SqlClient.SqlCommand("PA_RegistraCreditoPorProducto_12", oConex) 'mdipas / 2026-des02 
         oComm.CommandTimeout = 0
         oComm.CommandType = CommandType.StoredProcedure
 
@@ -1199,20 +1199,21 @@ Public Class dSolPyme
             End If
         End If
 
-        If nActualizado = 1 Then
-            D = RegistraPersonaMovilXProd()
-            If (D(0) = "0") Then
-                Return D
-            End If
-        End If
+        'mdipas / 2026-des02
+        'If nActualizado = 1 Then
+        '    D = RegistraPersonaMovilXProd()
+        '    If (D(0) = "0") Then
+        '        Return D
+        '    End If
+        'End If
 
-        If nActualizadoNeg = 1 Then
-            D = RegistraNegocio()
-            If (D(0) = "0") Then
-                Return D
-            End If
-        End If
-
+        'If nActualizadoNeg = 1 Then
+        '    D = RegistraNegocio()
+        '    If (D(0) = "0") Then
+        '        Return D
+        '    End If
+        'End If
+        '==================
         If nExcepcion = 1 Then
             D = Movil2_RegistraCreditoAmpliacion_PorExcepcion(cDoc, nPrestamo, nNumCuotas, nMontoCuota, cUserSolicitud, "0")
         Else

@@ -96,6 +96,8 @@ Partial Public Class Creditos
     Public Property bAutorizadoFinanzas As Nullable(Of Boolean)
     Public Property bDRFGrupalConfirmado As Nullable(Of Integer)
     Public Property nFirmaDibujada As Nullable(Of Integer)
+    Public Property nCodOficina As Nullable(Of Integer)
+    Public Property nNumCiclo As Nullable(Of Integer)
 
     Public Overridable Property CredPersonas As ICollection(Of CredPersonas) = New HashSet(Of CredPersonas)
 

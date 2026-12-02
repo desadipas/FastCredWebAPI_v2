@@ -310,7 +310,6 @@ Partial Public Class DBNEGOCIOEntities
     Public Overridable Property vListaClientesPorVerificarFotos() As DbSet(Of vListaClientesPorVerificarFotos)
     Public Overridable Property vListaCreditosPorDesembolsar() As DbSet(Of vListaCreditosPorDesembolsar)
     Public Overridable Property vListadoPagos() As DbSet(Of vListadoPagos)
-    Public Overridable Property vListaNegocios() As DbSet(Of vListaNegocios)
     Public Overridable Property vPersonasBase() As DbSet(Of vPersonasBase)
     Public Overridable Property vPrestamoPorAprobar() As DbSet(Of vPrestamoPorAprobar)
     Public Overridable Property vRCCTotal() As DbSet(Of vRCCTotal)
@@ -319,6 +318,7 @@ Partial Public Class DBNEGOCIOEntities
     Public Overridable Property vRecordCliente_3() As DbSet(Of vRecordCliente_3)
     Public Overridable Property vZonas() As DbSet(Of vZonas)
     Public Overridable Property vRecordCliente_Consulta() As DbSet(Of vRecordCliente_Consulta)
+    Public Overridable Property vListaNegocios() As DbSet(Of vListaNegocios)
 
     Public Overridable Function PA_Movil_RegistraGPS(nLatitud As Nullable(Of Double), nLongitud As Nullable(Of Double), cUser As String) As Integer
         Dim nLatitudParameter As ObjectParameter = If(nLatitud.HasValue, New ObjectParameter("nLatitud", nLatitud), New ObjectParameter("nLatitud", GetType(Double)))

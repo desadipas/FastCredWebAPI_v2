@@ -7892,7 +7892,7 @@ Public Class inNegocio
 
 
     End Function
-    Public Function RecuperaDatosBasicos() As outNegocio
+    Public Function RecuperaDatosBasicos_ANT() As outNegocio 'mdipas / 2026-des02
 
         Dim R As New outNegocio
         Dim Rtemp As New outNegocio
@@ -7969,7 +7969,8 @@ Public Class inNegocio
                                 .nAsumeCatorcenal = E.nAsumeCatorcenal,
                                 .nAsumeMensual = E.nAsumeMensual,
                                 .nGasFamTransporte = E.nGasFamTransp,
-                                .nGasFamAlquiler = E.nGasFamAlquiler
+                                .nGasFamAlquiler = E.nGasFamAlquiler,
+                                .dFechaEval = E.dFechaEval
                                 }
 
 
@@ -8990,7 +8991,7 @@ Public Class inNegocio
 
     End Function
 
-    Public Function RecuperaListaGruposComunales() As outNegocio
+    Public Function RecuperaListaGruposComunales_ANT() As outNegocio ' se cambio de nombre para usar el nuevo ' mdipas / 2026-des02
 
         Dim R As New outNegocio
         Dim ArrLista() As clsGrupoComunal
@@ -9054,7 +9055,6 @@ Public Class inNegocio
             R.sRespuesta = ex.Message
             Return R
         End Try
-
     End Function
 
     Public Function RecuperaDetalleGrupoComunal() As outNegocio
@@ -14569,7 +14569,238 @@ Public Class inNegocio
 
 
     End Function
+    'mdipas 2026-des02
+    Public Function RecuperaListaGruposComunales() As outNegocio
 
+        Dim R As New outNegocio
+        Try
+            Dim hoy As Date = Now.Date
 
+            Dim vListaGrupoComunal = From GC In db.GruposComunales
+                                     Join CC In db.CatalogoCodigos On CC.cValor Equals GC.nCodEstado
+                                     Where GC.bActivo = True And CC.nCodigo = 1025 And GC.cCodUsuCob = sCodUsu
+                                     Select New clsGrupoComunal With {
+                                         .cNombre = GC.cNombre,
+                                         .cLugarProxReunion = GC.cLugarProximaReunion,
+                                         .cNomEstado = CC.cDescripcion,
+                                         .dFechaReunion = GC.dFechaProxReunion,
+                                         .nCodEstado = GC.nCodEstado,
+                                         .nIdGrupo = GC.nID,
+                                         .nNumCiclo = GC.nNumCiclo,
+                                         .nNumSocios = GC.nNumSocios,
+                                         .nFormaPago = GC.nFormaPago,
+                                         .dFecVenc = Nothing,
+                                         .sCodUsuCob = GC.cCodUsuCob,
+                                         .nDiasAtraso = 0}
+
+            Dim ArrLista = vListaGrupoComunal.ToArray()
+
+            ' Una sola consulta: vencimiento pendiente más antiguo por grupo
+            Dim dicVenc = (From GC In db.GruposComunales
+                           Join S In db.vGCSocios On S.nIdGrupo Equals GC.nID
+                           Join Cal In db.CredCalendario On Cal.nCodCred Equals S.nCodCred
+                           Where GC.bActivo = True And GC.cCodUsuCob = sCodUsu And Cal.nEstado = 0
+                           Group By GC.nID Into FecVenc = Min(Cal.dFecVenc)).
+                           ToDictionary(Function(x) x.nID, Function(x) x.FecVenc)
+
+            For Each g In ArrLista
+                'g.CargaDatos(g.nIdGrupo)   ' solo si necesitas ListaSocios / ListaCargosSocios en la respuesta
+
+                Dim fVenc As Date
+                If dicVenc.TryGetValue(g.nIdGrupo, fVenc) Then
+                    g.dFecVenc = fVenc
+                    g.nDiasAtraso = DateDiff(DateInterval.Day, fVenc, hoy)
+                Else
+                    g.dFecVenc = Nothing
+                    g.nDiasAtraso = 0
+                End If
+            Next
+
+            R.ListaGrupos = ArrLista.AsQueryable()
+            R.nResultado = 1
+            R.sRespuesta = "Proceso Correcto"
+        Catch ex As Exception
+            R.nResultado = 0
+            R.sRespuesta = ex.Message
+        End Try
+        Return R
+    End Function
+    ' Materializa la consulta dentro de la función (se ejecuta aquí, no al serializar).
+    ' Devuelve IQueryable para que sea compatible con las propiedades actuales de outNegocio.
+    Private Function Mat(Of T)(q As IQueryable(Of T)) As IQueryable(Of T)
+        Return q.ToList().AsQueryable()
+    End Function
+
+    Public Function RecuperaDatosBasicos() As outNegocio
+
+        Dim R As New outNegocio
+
+        Try
+            ' Si usas Entity Framework: evita lazy loading / proxies al serializar entidades
+            ' db.Configuration.LazyLoadingEnabled = False
+            ' db.Configuration.ProxyCreationEnabled = False
+            ' Si usas LINQ to SQL:
+            ' db.DeferredLoadingEnabled = False
+
+            ' ---------- Usuario / agencia (solo trae la columna necesaria) ----------
+            Dim nCodAge As Integer = (From U In db.Usuarios
+                                      Where U.cCodUsu = sCodUsu
+                                      Select CodAge = U.nCodAge).First()
+
+            ' ---------- Subfunciones (revisar que también hagan .ToList() por dentro) ----------
+            R.ListaPagosCredito = RecuperaListaPagos().ListaPagosCredito
+            R.oPersonas = RecuperaPersonaBase(nCodAge).oPersonas
+            R.oAmpliaciones = RecuperaAmpliaciones().oAmpliaciones
+            R.oPagoGrupalCabecera = RecuperaPagoGrupalCabecera().oPagoGrupalCabecera
+            R.oPagoGrupalCabeceraDetalle = RecuperaPagoGrupalCabeceraIDGrupoDetalleTotal().oPagoGrupalCabeceraDetalle
+
+            ' ---------- Catálogos ----------
+            R.oCatalogocodigos = Mat(From C In db.CatalogoCodigos
+                                     Where C.bActivo = True
+                                     Select New dCatalogocodigos With {
+                                         .cDescripcion = C.cDescripcion,
+                                         .cValor = C.cValor,
+                                         .nCodigo = C.nCodigo})
+
+            R.oZonas = Mat(From Z In db.vZonas
+                           Select New dZonas With {
+                               .bVisible = If(Z.bVisible Is Nothing, 0, 1),
+                               .cCodZona = Z.cCodZona,
+                               .cNomZona = Z.cNomZona})
+
+            ' ---------- Evaluaciones de la agencia (subconsulta reutilizada) ----------
+            Dim qEvalAgencia = From N In db.vListaNegocios
+                               Where N.nCodAge = nCodAge
+                               Select N.nCodEval
+
+            R.oNegocios = Mat(From E In db.vListaNegocios
+                              Where E.nCodAge = nCodAge
+                              Select New dNegocio With {
+                                  .cCodActEcon = E.cCodActEcon, .cCodZona = E.cCodZonaNeg, .cDirecNeg = E.cDirecNeg, .cDoc = E.cDoc,
+                                  .cRazonSocial = E.cRazonSocial, .cRefDirecNeg = E.cReferenciaNeg, .dFechaIniNeg = E.dFechaIniNeg, .dFechareg = E.dFechaEval,
+                                  .nGastosMensFam = E.nGastosFam, .nMontoVentasDiarias = E.nMontoInventario, .nNumTrab = E.nNumTrab, .nVentadialv = E.nVentadialv,
+                                  .nVentadiasd = E.nVentadiasd, .nComprasSemanal = E.nComprasSemanal, .nCajaEfectivo = E.nCajaEfectivo, .nGastoAlquiler = E.nGastoAlquiler,
+                                  .nGastoFinanciero = E.nGastoFinanciero, .nGastoPrestamistas = E.nGastoPrestamistas, .nMontoInventario = E.nMontoInventario,
+                                  .nMaquinYEquipos = E.nMaquinYEquipos,
+                                  .nCodEval = E.nCodEval,
+                                  .cComentariosEval = E.cComentarios, .cComentariosOtrosIngresos = E.cComentOtrosIngresos,
+                                  .nMontoDBueno = E.nMontoDiaBueno,
+                                  .nNroDBuenoSeman = E.nDiasBuenos,
+                                  .nMontoDiaNormal = E.nMontoDiaNormal,
+                                  .nOtrosIngresos = E.nOtrosIngresos,
+                                  .nMontoServicios = E.nCosOpeServicios,
+                                  .nCosOpeAlquiler = E.nCosOpeAlquiler,
+                                  .nTrabajaConInformales = If(E.bTrabInform, 1, 0),
+                                  .nNroInformales = E.nNroTotalInform,
+                                  .nMontoInformales = E.nMontoTotalInform,
+                                  .nNumHijos = E.nNroHijos,
+                                  .nGasFamAlimentac = E.nGasFamAlimen,
+                                  .nGasFamServicios = E.nGasFamServicios,
+                                  .nGasFamOtros = E.nGasFamOtros,
+                                  .nCosOpeTransp = E.nCosOpeTransp,
+                                  .nUtilidadBrutaTotal = E.nUtilidadBrutaTotal,
+                                  .nGastosNegocio = E.nGastosNegocio,
+                                  .nGastosTotalFam = E.nGastosTotalFam,
+                                  .nDeudasFinancieras = E.nDeudasFinancieras,
+                                  .nUtilidadNetaTotal = E.nUtilidadNetaTotal,
+                                  .nEndeudamientoMax = E.nEndeudamientoMax,
+                                  .nAsumeCuotaDiaria = E.nAsumeCuotaDiaria,
+                                  .nAsumeSemanal = E.nAsumeSemanal,
+                                  .nAsumeCatorcenal = E.nAsumeCatorcenal,
+                                  .nAsumeMensual = E.nAsumeMensual,
+                                  .nGasFamTransporte = E.nGasFamTransp,
+                                  .nGasFamAlquiler = E.nGasFamAlquiler,
+                                  .dFechaEval = E.dFechaEval})
+
+            ' Antes: TODO el histórico de rubros. Ahora: solo los de las evaluaciones de la agencia.
+            R.oNegociosRubros = Mat(From E In db.EvaluacionRubros
+                                    Where qEvalAgencia.Contains(E.nCodEval)
+                                    Select New Rubro With {
+                                        .nCodEval = E.nCodEval,
+                                        .nombre = E.cRubro,
+                                        .ventaDiariaDN = E.nVentasDiariasDN,
+                                        .ventaDiariaDB = E.nVentasDiariasDB,
+                                        .ventaSemanalDN = E.nVentasSemanalesDN,
+                                        .ventaSemanalDB = E.nVentasSemanalesDB,
+                                        .ventaMensualDN = E.nVentasMensualesDN,
+                                        .ventaMensualDB = E.nVentasMensualesDB,
+                                        .CostoPorcDB = E.nPorcCostoDB,
+                                        .CostoPorcDN = E.nPorcCostoDN,
+                                        .CostoDB = E.nCostoDB,
+                                        .CostoDN = E.nCostoDN,
+                                        .UtilidadPorcDB = E.nPorcUtilidadDB,
+                                        .UtilidadPorcDN = E.nPorcUtilidadDN,
+                                        .UtilidadDB = E.nUtilidadDB,
+                                        .UtilidadDN = E.nUtilidadDN,
+                                        .totalUtilidadMensual = E.nTotalUtilidadMensual,
+                                        .totalVentaMensual = E.nTotalVentasMensual})
+
+            ' Antes: TODO el histórico de deudas. Ahora: solo las de la agencia.
+            R.oDeudasEntidades = Mat(From E In db.EvaluacionDeudaFinancieras
+                                     Where qEvalAgencia.Contains(E.nCodEval)
+                                     Select New dEntidad With {
+                                         .nCodEval = E.nCodEval,
+                                         .nombre = E.cNomEntidad,
+                                         .deuda = E.nSaldoDeuda})
+
+            ' ---------- Tarifarios ----------
+            R.oTarifarioAgencia = Mat(db.TarifarioAgencia)
+            R.oTarifarioMicro = Mat(db.TarifarioMicro)
+            R.oTarifarioMicroSemanal = Mat(db.TarifarioMicroSemanal)
+            R.oTarifarioMicroJuniorSemanal = Mat(db.TarifarioMicroJuniorSemanal)
+            R.oTarifarioGrupal = Mat(db.TarifarioGrupal)
+
+            ' ---------- Listas de clientes ----------
+            ' TODO: si estas vistas tienen nCodAge, filtrar:  .Where(Function(T) T.nCodAge = nCodAge)
+            R.oListaClientesPorVerificar = Mat(db.vListaClientesPorVerificar)
+            R.oListaClientesPorVerificarFotos = Mat(db.vListaClientesPorVerificarFotos)
+
+            R.oListaClientesPorDesembolsar = Mat(From T In db.vListaCreditosPorDesembolsar
+                                                 Where T.nCodAge = nCodAge And T.cCodUsuDesem = sCodUsu
+                                                 Select T)
+
+            R.oListaClientesInactivos = Mat(From T In db.ClientesInactivos
+                                            Where T.nCodAge = nCodAge
+                                            Select T)
+
+            ' ---------- Artículos ----------
+            R.oListaArticuloFamilia = Mat(From F In db.ArticuloFamilia Where F.bEliminado = 0 Select F)
+            R.oListaArticuloMarcas = Mat(From F In db.ArticuloMarcas Where F.bEliminado = 0 Select F)
+            R.oListaArticuloModelo = Mat(From F In db.ArticuloModelo Where F.bEliminado = 0 Select F)
+
+            R.nResultado = 1
+            R.sRespuesta = "Proceso Correcto"
+            Return R
+
+        Catch ex As Exception
+            R.nResultado = 0
+            R.sRespuesta = ex.Message
+            Return R
+        End Try
+
+    End Function
+    Public Function RegistraPersonaMovilXProd() As outNegocio
+        Dim R As New outNegocio
+        Dim D() As String
+
+        D = oSolicitudPyme.RegistraPersonaMovilXProd()
+
+        R.nResultado = CInt(D(0))
+        R.sRespuesta = D(1)
+
+        Return R
+    End Function
+    Public Function RegistraNegocio() As outNegocio
+        Dim R As New outNegocio
+        Dim D() As String
+
+        D = oSolicitudPyme.RegistraNegocio()
+
+        R.nResultado = CInt(D(0))
+        R.sRespuesta = D(1)
+
+        Return R
+    End Function
+    '===========================================================
 
 End Class

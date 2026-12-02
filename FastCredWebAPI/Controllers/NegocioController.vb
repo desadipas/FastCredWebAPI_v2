@@ -293,6 +293,10 @@ Namespace Controllers
                     R = CC.RecuperaExperianData()
                 Case 144
                     R = CC.RecuperaConsultaSolicitudesxCred_Consulta()
+                Case 145 'Regsitra Persona
+                    R = CC.RegistraPersonaMovilXProd()
+                Case 146 'Regsitra Negocio
+                    R = CC.RegistraNegocio()
 
             End Select
 
