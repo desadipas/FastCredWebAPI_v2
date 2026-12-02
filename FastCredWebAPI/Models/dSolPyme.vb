@@ -111,6 +111,7 @@ Public Class dSolPyme
     Public Property nAmpliado As Integer
     Public Property cUserSolicitud As String
     Public Property nCampCuotasSinInt As Integer
+    Public Property nIdConRap As Integer 'mdipas / 2026-des02
 
     '******************************************
     'Datos de Evaluacion de Consumo
@@ -515,7 +516,10 @@ Public Class dSolPyme
         oComm.Parameters.Add("@cDirecNeg", SqlDbType.VarChar, 150).Value = cDirecNeg
         oComm.Parameters.Add("@cCodZonaNeg", SqlDbType.VarChar, 50).Value = cCodZonaNeg
         oComm.Parameters.Add("@cCodActEcon", SqlDbType.VarChar, 50).Value = cCodActEcon
-        oComm.Parameters.Add("@dFechaIniNeg", SqlDbType.DateTime).Value = CDate(dFechaIniNeg)
+        'mdipas / 2026-des02 
+        'oComm.Parameters.Add("@dFechaIniNeg", SqlDbType.DateTime).Value = CDate(dFechaIniNeg)
+        oComm.Parameters.Add("@dFechaIniNeg", SqlDbType.DateTime).Value = Date.ParseExact(dFechaIniNeg, "dd/MM/yyyy", Globalization.CultureInfo.InvariantCulture)
+        '==========
         oComm.Parameters.Add("@nNumTrab", SqlDbType.Int).Value = CInt(nNumTrab)
         'oComm.Parameters.Add("@nGastosFam", SqlDbType.Money).Value = CDbl(nGastosFam)
         oComm.Parameters.Add("@nGastosMen", SqlDbType.Money).Value = CDbl(nGastosMen)
@@ -1039,6 +1043,7 @@ Public Class dSolPyme
         oComm.Parameters.Add("@nCodDestinoCredito", SqlDbType.Int).Value = nCodDestinoCredito 'mdipas 2024
         oComm.Parameters.Add("@nCodTasacion", SqlDbType.Int).Value = oTasacion(0).nCodFamilia 'mdipas 2024
         oComm.Parameters.Add("@bDesemnBanco", SqlDbType.Int).Value = bDesemnBanco
+        oComm.Parameters.Add("@nIdConRap", SqlDbType.Int).Value = nIdConRap 'mdipas / 2026-des02
 
         'bDesemnBanco
 

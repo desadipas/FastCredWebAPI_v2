@@ -5639,6 +5639,21 @@ Public Class inNegocio
         Dim R As New outNegocio
         Dim D() As String
 
+        'mdipas / 2026-des02 - Experian / ConRap: obtiene id_ConRap del cliente
+        oSolicitudPyme.nIdConRap = 0
+        Try
+            Dim sDocSol As String = oSolicitudPyme.cDoc
+            If String.IsNullOrWhiteSpace(cDoc) Then cDoc = sDocSol
+            RecuperaExperianData() 'consulta Experian y registra si no existe en local
+            oSolicitudPyme.nIdConRap = (From X In db.ConRap
+                                        Where X.NDoc = sDocSol
+                                        Order By X.dFechaReg Descending, X.id Descending
+                                        Select X.id).FirstOrDefault()
+        Catch ex As Exception
+            oSolicitudPyme.nIdConRap = 0 'continuar sin bloquear la solicitud
+        End Try
+        '==================
+
         D = oSolicitudPyme.RegistraSolcitudPyme()
 
         R.nResultado = CInt(D(0))
@@ -14569,7 +14584,7 @@ Public Class inNegocio
 
 
     End Function
-    'mdipas 2026-des02
+    'mdipas / 2026-des02
     Public Function RecuperaListaGruposComunales() As outNegocio
 
         Dim R As New outNegocio
