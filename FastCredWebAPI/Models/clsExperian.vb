@@ -13,5 +13,8 @@
     Public Property dFechaProc As Date
 
     Public Property oEntidadesDetalle As clsExperianEntDet()
+    Public Property cApeMat As String
+    Public Property cApePat As String
+    Public Property cNombres As String
 
 End Class

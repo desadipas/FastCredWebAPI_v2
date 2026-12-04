@@ -7667,7 +7667,7 @@ Public Class inNegocio
 
         Try
 
-            oComm = New SqlClient.SqlCommand("PA_RecuperaPersonaBase", oConex)
+            oComm = New SqlClient.SqlCommand("PA_RecuperaPersonaBase_1", oConex)
             oComm.CommandTimeout = 0
             oComm.CommandType = CommandType.StoredProcedure
             oComm.Parameters.Add("@nCodAge", SqlDbType.Int).Value = nCodAge
@@ -7683,6 +7683,8 @@ Public Class inNegocio
                 ReDim Preserve R.oPersonas(i)
                 R.oPersonas(i) = New dPersona()
                 R.oPersonas(i).cApellidos = dr.Item("cApellidos")
+                R.oPersonas(i).cApellidoMaterno = If(IsDBNull(dr.Item("cApeMaterno")), "", dr.Item("cApeMaterno").ToString())
+                R.oPersonas(i).cApellidoCasado = If(IsDBNull(dr.Item("cApeCasado")), "", dr.Item("cApeCasado").ToString())
                 R.oPersonas(i).cCodGenero = dr.Item("cCodGenero")
                 R.oPersonas(i).cDirecDom = dr.Item("cDirecDom")
                 R.oPersonas(i).cDistritoDom = dr.Item("cDistritoDom")
@@ -14359,6 +14361,11 @@ Public Class inNegocio
             R.oBandejaExperian(i).nNumEnt = oComm.Parameters("@nNumEnt").Value
             R.oBandejaExperian(i).nDeudaTotal = oComm.Parameters("@nDeudaTotal").Value
             R.oBandejaExperian(i).dFechaProc = oComm.Parameters("@dFechaProc").Value
+            'mdipas / desa02
+            R.oBandejaExperian(i).cApeMat = oComm.Parameters("@cApeMat").Value
+            R.oBandejaExperian(i).cApePat = oComm.Parameters("@cApePat").Value
+            R.oBandejaExperian(i).cNombres = oComm.Parameters("@cNombres").Value
+            '=============
             nID = oComm.Parameters("@nID").Value
 
 

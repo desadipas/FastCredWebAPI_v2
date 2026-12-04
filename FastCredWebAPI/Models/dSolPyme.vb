@@ -15,6 +15,8 @@ Public Class dSolPyme
 
     Public Property cNombres As String
     Public Property cApellidos As String
+    Public Property cApeMaterno As String
+    Public Property cApeCasado As String
     Public Property dFechaNac As String
     Public Property cGenero As String
     Public Property cDireccionDom As String
@@ -748,7 +750,7 @@ Public Class dSolPyme
             C = Nothing
 
 
-            oComm = New SqlClient.SqlCommand("PA_Movil2_RegistraPersonaXProd_4", oConex)
+            oComm = New SqlClient.SqlCommand("PA_Movil2_RegistraPersonaXProd_5", oConex)
             oComm.CommandTimeout = 0
             oComm.CommandType = CommandType.StoredProcedure
 
@@ -756,6 +758,8 @@ Public Class dSolPyme
             oComm.Parameters.Add("@cRazonSocial", SqlDbType.VarChar, 50).Value = ""
             oComm.Parameters.Add("@cNombres", SqlDbType.VarChar, 50).Value = cNombres
             oComm.Parameters.Add("@cApellidos", SqlDbType.VarChar, 50).Value = cApellidos
+            oComm.Parameters.Add("@cApeMaterno", SqlDbType.VarChar, 50).Value = If(cApeMaterno, "")
+            oComm.Parameters.Add("@cApeCasado", SqlDbType.VarChar, 50).Value = If(cApeCasado, "")
             oComm.Parameters.Add("@dFechaNac", SqlDbType.DateTime).Value = CDate(dFechaNac)
             oComm.Parameters.Add("@cGenero", SqlDbType.VarChar, 50).Value = cGenero
             oComm.Parameters.Add("@cDireccionDom", SqlDbType.VarChar, 150).Value = cDireccionDom
