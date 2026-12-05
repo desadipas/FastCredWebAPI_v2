@@ -45,7 +45,7 @@
     Public Property cCategoria As String
     Public Property nTipoDoc As Integer
     Public Property nTipoDocConyuge As Integer
-    Public Property cApellidoMaterno As String
-    Public Property cApellidoCasado As String
+    Public Property cApeMaterno As String
+    Public Property cApeCasado As String
 
 End Class

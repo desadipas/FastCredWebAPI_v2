@@ -42,9 +42,15 @@ Public Class clsGrupoComunal
             sCodUsuCob = m.cCodUsuCob
         Next
 
-        Dim vGriposDetalle = From U In db.GruposComunalesDetalle
-                             Where U.nIdGrupo = pnIdGrupo
-                             Select U.cDNI
+        'mdipas / des02
+        'Dim vGriposDetalle = From U In db.GruposComunalesDetalle
+        '                     Where U.nIdGrupo = pnIdGrupo
+        '                     Select U.cDNI
+        Dim vGriposDetalle = From G In db.GruposComunales
+                             Join C In db.Creditos On C.nIdGrupo Equals G.nID And C.nNumCiclo Equals G.nNumCiclo
+                             Where G.nID = pnIdGrupo
+                             Select C.nCodCred
+        '====================
 
         nNumSocios = vGriposDetalle.Count
 
@@ -54,9 +60,15 @@ Public Class clsGrupoComunal
 
         ListaCargosSocios = vCargosSocios
 
-
-        Dim vSocios = From U In db.vGCSocios
-                      Where U.nIdGrupo = pnIdGrupo
+        'mdipas / des02
+        'Dim vSocios = From U In db.vGCSocios
+        '              Where U.nIdGrupo = pnIdGrupo
+        Dim vSocios = From G In db.GruposComunales
+                      Join C In db.Creditos On C.nIdGrupo Equals G.nID And C.nNumCiclo Equals G.nNumCiclo
+                      Join CP In db.CredPersonas On CP.nCodCred Equals C.nCodCred
+                      Join P In db.Persona On P.nCodPers Equals CP.nCodPers
+                      Join U In db.vGCSocios On U.cDNI Equals P.cDoc
+                      Where G.nID = pnIdGrupo AndAlso CP.nRelacion = 10 '====================
                       Select New clsGrupoComunalSocio With {
                                                   .cDNI = U.cDNI, .cApellidos = U.cApellidos, .cNombres = U.cNombres,
                           .nCodAge = U.nCodAge, .cCodCargo = U.cCodCargo, .nCodCred = U.nCodCred,
