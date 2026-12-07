@@ -47,5 +47,6 @@
     Public Property nTipoDocConyuge As Integer
     Public Property cApeMaterno As String
     Public Property cApeCasado As String
+    Public Property cApePaterno As String
 
 End Class

@@ -7710,7 +7710,7 @@ Public Class inNegocio
                 R.oPersonas(i).nTipoDocConyuge = dr.Item("nTipoDocConyuge")
                 R.oPersonas(i).ncodBanco = dr.Item("nCodBanco")
                 R.oPersonas(i).cNroCtaAhoCCI = dr.Item("cCCI")
-
+                R.oPersonas(i).cApePaterno = dr.Item("cApePaterno")
 
 
                 i = i + 1
